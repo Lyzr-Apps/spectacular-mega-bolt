@@ -1,0 +1,120 @@
+{
+  "workflow_name": "Lyzr Credit Calculator",
+  "workflow_type": "manager-subagent",
+  "description": "Coordinates problem analysis and cost calculation workflow for AI agent systems",
+  "created_at": "2025-12-16",
+  "workflow_structure": {
+    "nodes": [
+      {
+        "id": "manager",
+        "type": "manager",
+        "label": "Credit Calculator Coordinator",
+        "description": "Coordinates problem analysis and cost calculation workflow",
+        "agent_id": "69411a7f3cc5fbe223af9573"
+      },
+      {
+        "id": "architecture_analyzer",
+        "type": "sub_agent",
+        "label": "Architecture Analyzer Agent",
+        "description": "Analyzes problem statement to determine optimal agent architecture",
+        "agent_id": "69411a76f82f2b2d3f77d93d"
+      },
+      {
+        "id": "cost_calculator",
+        "type": "sub_agent",
+        "label": "Cost Calculator Agent",
+        "description": "Applies Lyzr pricing structure to architecture specifications",
+        "agent_id": "69411a77f82f2b2d3f77d93e"
+      },
+      {
+        "id": "output",
+        "type": "output",
+        "label": "Unified Output",
+        "description": "Architecture design + cost breakdown aggregated"
+      }
+    ],
+    "edges": [
+      {
+        "source": "manager",
+        "target": "architecture_analyzer",
+        "label": "Send problem statement for analysis"
+      },
+      {
+        "source": "manager",
+        "target": "cost_calculator",
+        "label": "Send architecture for cost calculation"
+      },
+      {
+        "source": "architecture_analyzer",
+        "target": "manager",
+        "label": "Return architecture specification"
+      },
+      {
+        "source": "cost_calculator",
+        "target": "manager",
+        "label": "Return cost breakdown"
+      },
+      {
+        "source": "manager",
+        "target": "output",
+        "label": "Aggregate results"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "name": "Credit Calculator Coordinator",
+      "agent_id": "69411a7f3cc5fbe223af9573",
+      "type": "Manager",
+      "description": "Coordinates problem analysis and cost calculation workflow, aggregates architecture design with cost estimates into unified output",
+      "agent_role": "Workflow Coordinator",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        {
+          "id": "69411a76f82f2b2d3f77d93d",
+          "name": "Architecture Analyzer Agent"
+        },
+        {
+          "id": "69411a77f82f2b2d3f77d93e",
+          "name": "Cost Calculator Agent"
+        }
+      ]
+    },
+    {
+      "name": "Architecture Analyzer Agent",
+      "agent_id": "69411a76f82f2b2d3f77d93d",
+      "type": "Sub-Agent",
+      "description": "Analyzes problem statement to determine optimal agent architecture including number of agents, knowledge bases, tools, RAI components, sessions, and estimated monthly token usage based on complexity",
+      "agent_role": "Architecture Analysis Specialist",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1,
+      "trigger": "Auto (via Manager)"
+    },
+    {
+      "name": "Cost Calculator Agent",
+      "agent_id": "69411a77f82f2b2d3f77d93e",
+      "type": "Sub-Agent",
+      "description": "Applies Lyzr pricing structure to architecture specifications, calculates per-component costs and total monthly/annual estimates with detailed breakdown",
+      "agent_role": "Cost Estimation Specialist",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "trigger": "Auto (via Manager)"
+    }
+  ],
+  "pricing_structure": {
+    "agent": "$0.01 per request",
+    "knowledge_base": "$1,200 per year ($100/month) per KB instance",
+    "tool_integration": "$500 per integration per year",
+    "rai_component": "$300 per component per year",
+    "sessions": "$0.05 per session",
+    "tokens": "$0.0001 per input token, $0.0003 per output token",
+    "monthly_minimum": "$10 for any agent-based solution"
+  }
+}
